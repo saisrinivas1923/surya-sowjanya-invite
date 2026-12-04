@@ -280,20 +280,40 @@ document.addEventListener("DOMContentLoaded", () => {
   canvas.addEventListener("touchmove", (e) => { if (isDrawing) scratchAt(getPos(e)); }, { passive: true });
   window.addEventListener("touchend", () => { isDrawing = false; });
 
-  // Memories 3D Coverflow
+  // Memories 3D Coverflow + 4 Indicator Dots
   const track = document.getElementById("memories-track");
   const cards = Array.from(track.children);
+  const dotsWrap = document.getElementById("memories-dots");
+  const memoryDots = cards.map((card, idx) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "memory-dot" + (idx === 2 ? " is-active" : "");
+    dot.setAttribute("aria-label", `View photo ${idx + 1}`);
+    dot.addEventListener("click", () => {
+      card.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    });
+    if (dotsWrap) dotsWrap.appendChild(dot);
+    return dot;
+  });
 
   function updateCoverflow() {
     const center = track.scrollLeft + track.clientWidth / 2;
-    cards.forEach((card) => {
+    let closestIdx = 0;
+    let closestDist = Infinity;
+    cards.forEach((card, idx) => {
       const cardCenter = card.offsetLeft + card.clientWidth / 2;
+      const dist = Math.abs(cardCenter - center);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closestIdx = idx;
+      }
       const offset = (cardCenter - center) / card.clientWidth;
       const abs = Math.min(1.5, Math.abs(offset));
       card.style.transform = `scale(${1 - 0.24 * abs}) rotate(${offset * 5}deg)`;
       card.style.opacity = String(1 - 0.4 * abs);
       card.style.zIndex = String(Math.round(100 - 40 * abs));
     });
+    memoryDots.forEach((dot, idx) => dot.classList.toggle("is-active", idx === closestIdx));
   }
 
   track.addEventListener("scroll", updateCoverflow, { passive: true });
