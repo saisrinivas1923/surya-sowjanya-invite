@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" class="is-sealed">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#f7f1e7" />
+  <title>Surya &amp; Sowjanya — Wedding Invitation</title>
+  <meta name="description" content="Wedding Invitation for Surya Sivaram & Sai Lakshmi Sowjanya — Marriage on 17th Dec 2026 (Yanam) & Reception on 19th Dec 2026 (Rajahmundry)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Gold Reading Progress Bar -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Background Music (Laalu Dharvaju) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/audio/laalu-dharvaju.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Heart Burst & Falling Petals Layers -->
+  <div id="burst" class="burst" aria-hidden="true"></div>
+  <div id="petals" class="petals" aria-hidden="true"></div>
+
+  <!-- 1. Opening Door Overlay -->
+  <div id="door" class="door" role="button" tabindex="0" aria-label="You are invited - open wedding invitation">
+    <div class="door__bg" aria-hidden="true"></div>
+    <div class="door__scrim" aria-hidden="true"></div>
+    <div class="hearts" data-hearts="26" aria-hidden="true"></div>
+
+    <div class="door__cta">
+      <button id="open-invite" class="invite-btn" type="button">
+        You are invited <span aria-hidden="true">&hearts;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 1b. Intro Video Overlay (No Skip Button) -->
+  <div id="intro" class="intro" aria-hidden="true">
+    <video id="intro-video" class="intro__video" playsinline muted preload="auto">
+      <source src="https://media.shubhweds.in/videos/intro-video.mp4" type="video/mp4" />
+    </video>
+    <div id="intro-loader" class="intro__loader">
+      <div class="intro__spinner"></div>
+      <p id="intro-loader-text">Loading the film…</p>
+    </div>
+  </div>
+
+  <!-- Persistent Floating Music Toggle -->
+  <button id="music-toggle" class="music-toggle" type="button" aria-label="Toggle background music" title="Toggle Music">
+    <svg class="music-disc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
+    </svg>
+    <span class="music-slash" aria-hidden="true"></span>
+    <span class="music-ring" aria-hidden="true"></span>
+  </button>
+
+  <!-- 2. Hero / Invitation Section (Groom Name First, Followed by Bride Name) -->
+  <main class="invite">
+    <div class="hearts hearts--absolute" data-hearts="22" aria-hidden="true"></div>
+    <div class="invite__glow invite__glow--gold" aria-hidden="true"></div>
+    <div class="invite__glow invite__glow--rose" aria-hidden="true"></div>
+
+    <!-- Corner Floral Vines -->
+    <img src="https://media.shubhweds.in/images/invite-floral-vine.png" alt="" class="floral-vine floral-vine--left" aria-hidden="true" />
+    <img src="https://media.shubhweds.in/images/invite-floral-vine.png" alt="" class="floral-vine floral-vine--right" aria-hidden="true" />
+
+    <div class="invite__inner">
+      <p class="eyebrow eyebrow--wide reveal" style="--d: .06s">WE ARE THRILLED TO ANNOUNCE THAT</p>
+
+      <h1 class="name reveal" style="--d: .14s">Surya Sivaram</h1>
+      <p class="parentage reveal" style="--d: .2s">(S/o Mr. K. Surya Prakasa Rao &amp; Mrs. Sesha Kumari)</p>
+
+      <div class="ampersand reveal" style="--d: .26s">&amp;</div>
+
+      <h1 class="name reveal" style="--d: .32s">Sai Lakshmi Sowjanya</h1>
+      <p class="parentage reveal" style="--d: .38s">(D/o Mr. N. Lakshmi Narayana &amp; Mrs. Padmavathi)</p>
+
+      <div class="divider reveal" style="--d: .44s"></div>
+
+      <p class="knot-line reveal" style="--d: .48s">
+        Are tying the knot on <span class="gold-text">17th December 2026</span>
+      </p>
+
+      <!-- Live Countdown -->
+      <div id="countdown" class="countdown reveal" style="--d: .54s" aria-label="Wedding countdown">
+        <div class="cd-box">
+          <span id="cd-days" class="cd-num">00</span>
+          <span class="cd-label">Days</span>
+        </div>
+        <div class="cd-box">
+          <span id="cd-hours" class="cd-num">00</span>
+          <span class="cd-label">Hours</span>
+        </div>
+        <div class="cd-box">
+          <span id="cd-mins" class="cd-num">00</span>
+          <span class="cd-label">Minutes</span>
+        </div>
+        <div class="cd-box">
+          <span id="cd-secs" class="cd-num">00</span>
+          <span class="cd-label">Seconds</span>
+        </div>
+      </div>
+
+      <!-- Quick Add-to-Calendar Pills -->
+      <div class="cal-actions reveal" style="--d: .6s">
+        <a
+          class="cal-pill"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Surya+%26+Sowjanya+Wedding&dates=20261217T044200/20261217T080000&location=Agnikula+Kshatriya+Kalyana+Mandapam,+Bezawada+Gardens,+Yanam"
+          target="_blank"
+          rel="noopener noreferrer"
+        >+ Save Wedding (17 Dec)</a>
+        <a
+          class="cal-pill"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Surya+%26+Sowjanya+Reception&dates=20261219T120000/20261219T160000&location=Narasimha+Raju+Function+Hall,+Balajipet,+Bommuru+Road,+Rajahmundry"
+          target="_blank"
+          rel="noopener noreferrer"
+        >+ Save Reception (19 Dec)</a>
+      </div>
+
+      <a href="#save-date" id="invite-scroll" class="scroll-cue" aria-label="Scroll to Save the Date">
+        <span class="scroll-cue__row">
+          <span class="scroll-blink-dot" aria-hidden="true"></span>
+          <span>SCROLL DOWN</span>
+        </span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </div>
+  </main>
+
+  <!-- 3. Save the Date (Interactive Golden Foil Scratch Card) -->
+  <section id="save-date" class="save-date">
+    <div class="save-date__bg" aria-hidden="true"></div>
+    <div class="save-date__scrim" aria-hidden="true"></div>
+
+    <div class="save-date__inner">
+      <p class="eyebrow eyebrow--light">SAVE THE DATE</p>
+      <h2 class="section-title section-title--light">Surya &amp; Sowjanya</h2>
+
+      <div class="scratch-wrap">
+        <div class="scratch-revealed">
+          <p class="scratch-kicker">TYING THE KNOT ON</p>
+          <p class="scratch-date">17th December</p>
+          <p class="scratch-year">2026 · 4:42 AM</p>
+        </div>
+        <canvas id="scratch" class="scratch-canvas" aria-label="Scratch to reveal wedding date"></canvas>
+        <div id="scratch-hand" class="scratch-hand" aria-hidden="true">&#9757;</div>
+      </div>
+
+      <p id="scratch-hint" class="scratch-hint">Scratch the golden card</p>
+    </div>
+  </section>
+
+  <!-- 4. Memories 3D Coverflow Gallery -->
+  <section id="memories" class="memories">
+    <div class="section-header">
+      <p class="eyebrow">A GLIMPSE OF US</p>
+      <h2 class="section-title">Our memories before we create more memories</h2>
+    </div>
+
+    <div id="memories-track" class="memories-track">
+      <article class="memory-card">
+        <img src="assets/images/photo1.jpg" alt="Surya Sivaram portrait" loading="lazy" />
+      </article>
+      <article class="memory-card">
+        <img src="assets/images/photo2.jpg" alt="Surya Sivaram smiling" loading="lazy" />
+      </article>
+      <article class="memory-card">
+        <img src="assets/images/photo5.jpg" alt="Surya and Sowjanya wearing garlands" />
+      </article>
+      <article class="memory-card">
+        <img src="assets/images/photo3.jpg" alt="Sai Lakshmi Sowjanya portrait" loading="lazy" />
+      </article>
+    </div>
+
+    <p class="swipe-hint">SWIPE TO EXPLORE</p>
+  </section>
+
+  <!-- 5. Wedding Functions (Wedding on 17th Dec & Reception on 19th Dec) -->
+  <section id="functions" class="functions">
+    <div class="section-header">
+      <p class="eyebrow">THE CELEBRATIONS</p>
+      <h2 class="section-title">Our wedding functions</h2>
+    </div>
+
+    <div class="functions-grid">
+      <article class="fn-card is-told">
+        <video class="fn-card__bg" autoplay loop muted playsinline preload="metadata">
+          <source src="https://media.shubhweds.in/videos/wedding.mp4" type="video/mp4" />
+        </video>
+        <div class="fn-card__overlay"></div>
+        <div class="fn-card__content">
+          <p class="fn-date">17 DECEMBER 2026 · THURSDAY (EARLY HOURS OF FRI)</p>
+          <h3 class="fn-title">Wedding</h3>
+          <p class="fn-time">Muhurtham: 4:42 AM</p>
+          <p class="fn-sub">The forever vow</p>
+          <p class="fn-venue">Agnikula Kshatriya Kalyana Mandapam, Bezawada Gardens, Yanam</p>
+        </div>
+      </article>
+
+      <article class="fn-card is-told">
+        <video class="fn-card__bg" autoplay loop muted playsinline preload="metadata">
+          <source src="https://media.shubhweds.in/videos/sangeet.mp4" type="video/mp4" />
+        </video>
+        <div class="fn-card__overlay"></div>
+        <div class="fn-card__content">
+          <p class="fn-date">19 DECEMBER 2026 · SATURDAY</p>
+          <h3 class="fn-title">Reception</h3>
+          <p class="fn-time">12:00 PM onwards</p>
+          <p class="fn-sub">An afternoon of feast, joy &amp; blessings</p>
+          <p class="fn-venue">Narasimha Raju Function Hall, Balajipet, Bommuru Road, Rajahmundry</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6. Interactive Venue Switcher & Map (Marriage · Yanam & Reception · Rajahmundry) -->
+  <section id="venue" class="venue">
+    <div class="venue__bg" aria-hidden="true"></div>
+    <div class="venue__scrim" aria-hidden="true"></div>
+
+    <div class="venue__inner">
+      <p class="eyebrow">THE VENUES</p>
+      <h2 class="section-title">We are waiting for you</h2>
+
+      <div class="venue-tabs" role="tablist" aria-label="Select event venue">
+        <button id="tab-marriage" class="venue-tab is-active" type="button" role="tab" aria-selected="true" data-venue="marriage">
+          Marriage · Yanam (17 Dec)
+        </button>
+        <button id="tab-reception" class="venue-tab" type="button" role="tab" aria-selected="false" data-venue="reception">
+          Reception · Rajahmundry (19 Dec)
+        </button>
+      </div>
+
+      <p id="venue-name" class="venue__name">Agnikula Kshatriya Kalyana Mandapam</p>
+      <p id="venue-address" class="venue__address">Bezawada Gardens, Yanam · 4:42 AM</p>
+
+      <div class="map-frame">
+        <iframe
+          id="map-marriage"
+          class="venue-iframe"
+          title="Marriage Venue Map - Yanam"
+          src="https://www.google.com/maps?q=Agnikula+Kshatriya+Kalyana+Mandapam,+Bezawada+Gardens,+Yanam&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <iframe
+          id="map-reception"
+          class="venue-iframe is-hidden"
+          title="Reception Venue Map - Rajahmundry"
+          src="https://www.google.com/maps?q=Narasimha+Raju+Function+Hall,+Balajipet,+Bommuru+Road,+Rajahmundry&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+        <div id="map-transition" class="map-transition" aria-hidden="true">
+          <div class="map-pulse-ring"></div>
+          <span class="map-pin-icon">&#128205;</span>
+          <p id="map-transition-text">Updating location…</p>
+        </div>
+      </div>
+
+      <button id="directions" class="directions" type="button">
+        &#128640; GET DIRECTIONS
+      </button>
+    </div>
+  </section>
+
+  <!-- Launching Rocket SVG -->
+  <div id="flying-rocket" class="flying-rocket" aria-hidden="true">
+    <svg viewBox="0 0 64 64" fill="none">
+      <path d="M46 10 C34 12 24 20 18 32 L32 46 C44 40 52 30 54 18 C54.5 14 50 9.5 46 10 Z" fill="#7b2334" stroke="#f3d58d" stroke-width="2.5"/>
+      <circle cx="38" cy="26" r="5" fill="#fbe29c" stroke="#c89b3c" stroke-width="2"/>
+      <path d="M18 32 L10 34 L16 40 Z" fill="#c89b3c"/>
+      <path d="M32 46 L30 54 L24 48 Z" fill="#c89b3c"/>
+      <path d="M16 40 L6 58 L24 48 Z" fill="#ff5722"/>
+      <path d="M16 42 L10 54 L22 48 Z" fill="#ffd54f"/>
+    </svg>
+  </div>
+
+  <!-- 7. Footer -->
+  <footer class="design-credit">
+    <p>Surya Sivaram &amp; Sai Lakshmi Sowjanya · Yanam &amp; Rajahmundry · December 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
